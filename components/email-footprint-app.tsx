@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, MailSearch, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useUser } from "@clerk/nextjs";
+import { AuthControls } from "@/components/auth-controls";
 import { LoadingDashboard } from "@/components/dashboard/loading-dashboard";
 import { ReportDashboard } from "@/components/dashboard/report-dashboard";
 import { FeatureGrid } from "@/components/feature-grid";
@@ -55,6 +57,7 @@ export function EmailFootprintApp() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const history = useLocalHistory();
+  const { isSignedIn, isLoaded } = useUser();
   const searchSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -70,6 +73,13 @@ export function EmailFootprintApp() {
   }, []);
 
   async function lookup(email: string) {
+    if (!isSignedIn) {
+      const message = "Sign in to run public lookups.";
+      setError(message);
+      toast.error(message);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
 
@@ -82,7 +92,9 @@ export function EmailFootprintApp() {
         body: JSON.stringify({ email })
       });
 
-      const data = (await response.json()) as LookupApiResponse | LookupApiError;
+      const data = (await response.json().catch(() => ({ error: "Service temporarily unavailable." }))) as
+        | LookupApiResponse
+        | LookupApiError;
 
       if (!response.ok || "error" in data) {
         throw new Error("error" in data ? data.error : "Service temporarily unavailable.");
@@ -107,6 +119,11 @@ export function EmailFootprintApp() {
   }
 
   async function exportReportPdf(nextReport: LookupReport) {
+    if (!isSignedIn) {
+      toast.error("Sign in to export reports.");
+      return;
+    }
+
     const response = await fetch("/api/report/pdf", {
       method: "POST",
       headers: {
@@ -166,7 +183,10 @@ export function EmailFootprintApp() {
               <h1 className="text-lg font-semibold tracking-normal">Email Footprint Finder</h1>
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <AuthControls />
+          </div>
         </div>
       </header>
 
@@ -193,7 +213,11 @@ export function EmailFootprintApp() {
             </div>
             <Card className="bg-card/85 shadow-glow">
               <CardContent className="space-y-4 p-5">
-                <SearchForm isLoading={isLoading} suggestions={history.suggestions} onLookup={lookup} />
+                <SearchForm
+                  isLoading={isLoading || !isLoaded}
+                  suggestions={history.suggestions}
+                  onLookup={lookup}
+                />
                 {error ? (
                   <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
                     <AlertCircle className="mt-0.5 size-4 shrink-0" />

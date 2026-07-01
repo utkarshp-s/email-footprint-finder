@@ -28,6 +28,8 @@ The app intentionally does not implement password lookup, breach databases, cred
 - Timeline of dated public signals
 - Local search history with delete, re-search, and export
 - JSON and PDF report export
+- Clerk sign-up, sign-in, and account menu
+- Auth-gated lookup and PDF export API routes
 - Rate limiting, cache, input sanitization, and server-side validation
 - Docker and GitHub Actions CI
 
@@ -46,6 +48,12 @@ Open `http://localhost:3000`.
 
 ```bash
 DATABASE_URL="postgresql://USER:PASSWORD@HOST.neon.tech/email_footprint?sslmode=require"
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=""
+CLERK_SECRET_KEY=""
+NEXT_PUBLIC_CLERK_SIGN_IN_URL="/sign-in"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL="/sign-up"
+NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL="/"
+NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL="/"
 GITHUB_TOKEN=""
 SEARCH_PROVIDER="none"
 BRAVE_SEARCH_API_KEY=""

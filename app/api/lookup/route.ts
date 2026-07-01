@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
+import { auth } from "@clerk/nextjs/server";
 import { getCachedValue, setCachedValue } from "@/lib/cache";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getDomainInfo } from "@/lib/services/domainService";
@@ -143,6 +144,12 @@ function unavailableGoogleMaps(): GoogleMapsSummary {
 
 export async function POST(request: Request) {
   try {
+    const { userId } = await auth();
+
+    if (!userId) {
+      return jsonError("Sign in to run public lookups.", 401);
+    }
+
     const body = await request.json();
     const normalized = normalizeEmail(String(body?.email ?? ""));
 
