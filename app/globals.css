@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 30% 98%;
+    --foreground: 216 34% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 34% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 34% 12%;
+    --primary: 174 72% 32%;
+    --primary-foreground: 180 20% 98%;
+    --secondary: 220 16% 92%;
+    --secondary-foreground: 216 34% 14%;
+    --muted: 220 16% 92%;
+    --muted-foreground: 218 11% 38%;
+    --accent: 39 88% 58%;
+    --accent-foreground: 220 24% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 84%;
+    --input: 220 15% 84%;
+    --ring: 174 72% 38%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 30% 7%;
+    --foreground: 210 30% 96%;
+    --card: 220 26% 10%;
+    --card-foreground: 210 30% 96%;
+    --popover: 220 26% 10%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 174 68% 44%;
+    --primary-foreground: 180 20% 8%;
+    --secondary: 221 22% 16%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 221 22% 16%;
+    --muted-foreground: 215 16% 68%;
+    --accent: 39 90% 58%;
+    --accent-foreground: 220 24% 10%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 22%;
+    --ring: 174 68% 44%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: 0;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .surface-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+}

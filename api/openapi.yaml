@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Email Footprint Finder API
+  version: 1.0.0
+  description: Public-only email footprint lookup API.
+paths:
+  /api/lookup:
+    post:
+      summary: Build a public OSINT report for an email address.
+      description: Includes public DNS/RDAP, Gravatar, GitHub, optional Google Places business data, and optional search-provider links/snippets.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        "200":
+          description: Lookup report.
+        "400":
+          description: Invalid email input.
+        "429":
+          description: Rate limit exceeded.
+  /api/report/pdf:
+    post:
+      summary: Export a lookup report as a PDF file.
+      responses:
+        "200":
+          description: PDF report.

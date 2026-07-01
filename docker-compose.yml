@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: footprint
+      POSTGRES_PASSWORD: footprint
+      POSTGRES_DB: footprint
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://footprint:footprint@postgres:5432/footprint?schema=public
+      SEARCH_PROVIDER: none
+      LOOKUP_RATE_LIMIT: "12"
+      LOOKUP_RATE_LIMIT_WINDOW_MS: "600000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres-data:

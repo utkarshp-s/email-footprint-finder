@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LookupReport {
+  id           String   @id @default(cuid())
+  emailHash    String   @db.VarChar(64)
+  domain       String   @db.VarChar(255)
+  confidence   Int
+  summary      Json
+  publicReport Json
+  createdAt    DateTime @default(now())
+
+  @@index([emailHash])
+  @@index([domain])
+  @@index([createdAt])
+}
